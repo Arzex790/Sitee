@@ -2,53 +2,45 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101116">
-<meta name="description" content="NEXORA؛ فروشگاه مدرن محصولات دیجیتال و الکترونیکی">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="NEXORA؛ فروشگاه محصولات دیجیتال و تکنولوژی">
 <title>NEXORA | فروشگاه تکنولوژی</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="header">
- <div class="wrap nav">
-  <a class="logo" href="#"><span>NEX</span>ORA<span class="logo-dot">.</span></a>
-  <nav><a href="#home" class="active">خانه</a><a href="#shop">فروشگاه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#about">درباره ما</a></nav>
-  <div class="nav-actions"><button class="icon-btn" id="searchFocus" aria-label="جستجو">⌕</button><button class="cart-btn" id="cartOpen">سبد خرید <b id="cartCount">۰</b></button><button class="menu-btn" id="menuBtn">☰</button></div>
- </div>
-</header>
+<div class="announcement">ارسال رایگان برای سفارش‌های بالای ۵ میلیون تومان <span>✦</span> تجربه‌ای تازه از خرید تکنولوژی</div>
+<header class="header"><div class="wrap nav">
+<a class="logo" href="#home"><span>NEX</span>ORA<i>.</i></a>
+<nav id="mainNav"><a href="#home" class="active">خانه</a><a href="#shop">فروشگاه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#about">درباره ما</a><a href="#faq">سؤالات متداول</a></nav>
+<div class="nav-actions"><button class="icon-btn" id="searchFocus" aria-label="جستجو">⌕</button><button class="icon-btn" id="accountOpen" aria-label="حساب کاربری">♙</button><button class="icon-btn" id="wishOpen" aria-label="علاقه‌مندی‌ها">♡<small id="wishCount">۰</small></button><button class="cart-btn" id="cartOpen">سبد خرید <b id="cartCount">۰</b></button><button class="menu-btn" id="menuBtn">☰</button></div>
+</div></header>
 <main id="home">
-<section class="hero wrap">
- <div class="hero-copy"><span class="eyebrow"><i></i> تکنولوژی، یک قدم جلوتر</span>
-  <h1>انتخاب هوشمندانه،<br><em>تجربه‌ای متفاوت.</em></h1>
-  <p>دنیای محصولات دیجیتال با طراحی مدرن، انتخابی دقیق و تجربه خریدی ساده در NEXORA.</p>
-  <div class="hero-actions"><a class="primary-btn" href="#shop">مشاهده محصولات <span>←</span></a><a class="text-link" href="#categories">دسته‌بندی‌ها</a></div>
-  <div class="hero-stats"><div><strong>۱۲۰۰+</strong><small>محصول متنوع</small></div><div><strong>۲۴/۷</strong><small>همراه شما</small></div><div><strong>۱۰۰٪</strong><small>تجربه آسان</small></div></div>
- </div>
- <div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="hero-glass"><span class="float-tag tag-top">NEW COLLECTION</span><div class="device">◉</div><div class="device-shadow"></div><span class="float-tag tag-bottom">TECHNOLOGY / 2026</span></div><div class="hero-ring"></div></div>
-</section>
-<section class="trust wrap"><div><span>✦</span><p><b>انتخاب‌های منتخب</b><small>محصولات کاربردی و به‌روز</small></p></div><div><span>◈</span><p><b>خرید آسان</b><small>تجربه‌ای روان و سریع</small></p></div><div><span>⌁</span><p><b>پشتیبانی همراه</b><small>پاسخ‌گویی در کنار شما</small></p></div><div><span>◇</span><p><b>امنیت و اطمینان</b><small>آماده برای فروش واقعی در آینده</small></p></div></section>
-<section class="section wrap" id="categories"><div class="section-head"><div><span class="eyebrow">دسته‌بندی‌ها</span><h2>دنیای تکنولوژی را کشف کن</h2></div><p>از ابزارهای روزمره تا گجت‌های هوشمند</p></div>
- <div class="category-grid">
-  <button class="category-card cat-phone" data-category="موبایل"><span class="cat-icon">▣</span><b>موبایل و تبلت</b><small>گوشی، تبلت و لوازم جانبی</small><span class="cat-arrow">↙</span></button>
-  <button class="category-card cat-audio" data-category="صوتی"><span class="cat-icon">◖</span><b>صوتی و هدفون</b><small>هدفون، اسپیکر و تجهیزات صدا</small><span class="cat-arrow">↙</span></button>
-  <button class="category-card cat-wear" data-category="گجت"><span class="cat-icon">◷</span><b>گجت هوشمند</b><small>ساعت و ابزارهای هوشمند</small><span class="cat-arrow">↙</span></button>
-  <button class="category-card cat-computer" data-category="کامپیوتر"><span class="cat-icon">▤</span><b>کامپیوتر و لوازم</b><small>تجهیزات کار و سرگرمی</small><span class="cat-arrow">↙</span></button>
- </div>
-</section>
-<section class="section products-section" id="shop"><div class="wrap">
- <div class="section-head"><div><span class="eyebrow">ویترین NEXORA</span><h2>محصولات منتخب</h2></div><span class="muted" id="resultCount">۸ محصول</span></div>
- <div class="toolbar"><label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="نام محصول یا دسته‌بندی را جستجو کن..."></label><div class="filters"><select id="categoryFilter"><option value="">همه دسته‌ها</option><option>موبایل</option><option>صوتی</option><option>گجت</option><option>کامپیوتر</option></select><select id="sortFilter"><option value="featured">پیشنهادی</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></div></div>
- <div class="product-grid" id="productGrid"></div>
- </div></section>
+<section class="hero wrap"><div class="hero-copy"><span class="eyebrow"><i></i> NEXT GENERATION TECHNOLOGY</span><h1>آینده را<br><em>هوشمندانه انتخاب کن.</em></h1><p>از تازه‌ترین گجت‌ها تا ابزارهای حرفه‌ای؛ تجربه‌ای ساده، سریع و متفاوت از دنیای تکنولوژی.</p><div class="hero-actions"><a class="primary-btn" href="#shop">مشاهده محصولات <span>←</span></a><a class="text-link" href="#categories">کشف دسته‌بندی‌ها</a></div><div class="hero-stats"><div><strong>۴ دسته</strong><small>برای هر سبک زندگی</small></div><div><strong>۲۴/۷</strong><small>همراه شما</small></div><div><strong>۱۰۰٪</strong><small>تجربه دیجیتال</small></div></div></div>
+<div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="hero-glass"><span class="float-tag tag-top">NEW / 2026</span><div class="device">N</div><div class="device-shadow"></div><span class="float-tag tag-bottom">DESIGNED FOR THE NEXT</span></div><div class="hero-ring"></div></div></section>
+<section class="trust wrap"><div><span>✦</span><p><b>انتخاب هوشمند</b><small>محصولات منتخب و کاربردی</small></p></div><div><span>◈</span><p><b>خرید آسان</b><small>مسیر ساده تا انتخاب</small></p></div><div><span>⌁</span><p><b>پشتیبانی همراه</b><small>راهنمای خرید در دسترس</small></p></div><div><span>◇</span><p><b>شفافیت اطلاعات</b><small>مشخصات و قیمت روشن</small></p></div></section>
+<section class="section wrap" id="categories"><div class="section-head"><div><span class="eyebrow">دسته‌بندی‌ها</span><h2>دنیای تکنولوژی را کشف کن</h2></div><p>برای کار، سرگرمی و زندگی هوشمند</p></div><div class="category-grid">
+<button class="category-card cat-phone" data-category="موبایل"><span class="cat-icon">▣</span><b>موبایل و تبلت</b><small>گوشی و لوازم جانبی</small><span class="cat-arrow">↙</span></button>
+<button class="category-card cat-audio" data-category="صوتی"><span class="cat-icon">◖</span><b>صوتی و هدفون</b><small>هدفون و اسپیکر</small><span class="cat-arrow">↙</span></button>
+<button class="category-card cat-wear" data-category="گجت"><span class="cat-icon">◷</span><b>گجت هوشمند</b><small>ساعت و ابزار هوشمند</small><span class="cat-arrow">↙</span></button>
+<button class="category-card cat-computer" data-category="کامپیوتر"><span class="cat-icon">▤</span><b>کامپیوتر و لوازم</b><small>تجهیزات کار و بازی</small><span class="cat-arrow">↙</span></button>
+</div></section>
+<section class="section products-section" id="shop"><div class="wrap"><div class="section-head"><div><span class="eyebrow">NEXORA COLLECTION</span><h2>محصولات منتخب</h2></div><span class="muted" id="resultCount"></span></div>
+<div class="toolbar"><label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="نام محصول، برند یا دسته‌بندی..."></label><div class="filters"><select id="categoryFilter"><option value="">همه دسته‌ها</option><option>موبایل</option><option>صوتی</option><option>گجت</option><option>کامپیوتر</option></select><select id="sortFilter"><option value="featured">پیشنهادی</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option><option value="name">نام محصول</option></select></div></div>
+<div class="product-grid" id="productGrid"></div><div class="empty hidden" id="emptyState">محصولی با این مشخصات پیدا نشد.</div></div></section>
 <section class="promo wrap"><div><span class="eyebrow">NEXORA EXPERIENCE</span><h2>تکنولوژی باید<br><em>زندگی را ساده‌تر کند.</em></h2><p>محصولی را انتخاب کن که با سبک زندگی تو هماهنگ است.</p><a href="#shop" class="primary-btn">شروع خرید <span>←</span></a></div><div class="promo-art"><div class="promo-disc">N</div><span>DESIGNED FOR<br>YOUR NEXT MOVE</span></div></section>
-<section class="section wrap" id="about"><div class="section-head"><div><span class="eyebrow">چرا NEXORA؟</span><h2>تجربه خرید، با نگاه تازه</h2></div></div><div class="features"><article><b>01</b><h3>انتخاب ساده</h3><p>دسته‌بندی روشن و جست‌وجوی سریع برای رسیدن به محصول مناسب.</p></article><article><b>02</b><h3>اطلاعات شفاف</h3><p>مشخصات و قیمت نمونه در یک نگاه؛ آماده اتصال به کاتالوگ واقعی.</p></article><article><b>03</b><h3>پشتیبانی هوشمند</h3><p>دستیار نمایشی برای پاسخ به پرسش‌های اولیه کاربران.</p></article></div></section>
+<section class="section wrap" id="about"><div class="section-head"><div><span class="eyebrow">WHY NEXORA</span><h2>تجربه خرید، با نگاه تازه</h2></div></div><div class="features"><article><b>01</b><h3>انتخاب ساده</h3><p>جست‌وجو و دسته‌بندی برای رسیدن سریع‌تر به محصول مناسب.</p></article><article><b>02</b><h3>اطلاعات شفاف</h3><p>مشخصات، قیمت و وضعیت موجودی در یک نگاه.</p></article><article><b>03</b><h3>تجربه یکپارچه</h3><p>سبد خرید، علاقه‌مندی‌ها و سفارش‌های آزمایشی در مرورگر شما.</p></article></div></section>
+<section class="section wrap faq" id="faq"><div class="section-head"><div><span class="eyebrow">HELP CENTER</span><h2>سؤالات متداول</h2></div></div><details><summary>آیا خرید در این نسخه واقعی است؟</summary><p>خیر. این نسخه روی GitHub Pages اجرا می‌شود و برای نمایش و آزمایش رابط فروشگاه است. پرداخت و ثبت سفارش واقعی ندارد.</p></details><details><summary>اطلاعات سبد خرید کجا ذخیره می‌شود؟</summary><p>در حافظه محلی مرورگر همین دستگاه (localStorage) ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است حذف شود.</p></details><details><summary>چطور محصول جدید اضافه کنم؟</summary><p>در فایل assets/app.js آرایه محصولات را ویرایش کن. برای فروشگاه واقعی بهتر است محصولات از پنل مدیریت و پایگاه داده خوانده شوند.</p></details></section>
+<section class="newsletter wrap"><div><span class="eyebrow">STAY CONNECTED</span><h2>از دنیای تازه تکنولوژی باخبر شو</h2><p>برای دریافت خبرنامه آزمایشی ایمیل خود را وارد کن.</p></div><form id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="ایمیل شما" required><button class="primary-btn">عضویت</button></form></section>
 </main>
-<footer><div class="wrap footer-inner"><a class="logo" href="#"><span>NEX</span>ORA<span class="logo-dot">.</span></a><p>فروشگاه مدرن محصولات دیجیتال و الکترونیکی</p><small>© ۲۰۲۶ NEXORA — نسخه نمایشی، سفارش‌ها واقعی نیستند.</small></div></footer>
+<footer><div class="wrap footer-grid"><div><a class="logo" href="#home"><span>NEX</span>ORA<i>.</i></a><p>فروشگاه مدرن محصولات دیجیتال و الکترونیکی</p></div><div><b>دسترسی سریع</b><a href="#shop">فروشگاه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#about">درباره ما</a></div><div><b>راهنما</b><a href="#faq">سؤالات متداول</a><a href="#contact">تماس با ما</a><a href="#terms">قوانین و مقررات</a></div><div id="contact"><b>ارتباط با ما</b><span>پشتیبانی: support@example.com</span><span>شنبه تا پنجشنبه، ۹ تا ۱۸</span></div></div><div class="wrap footer-bottom"><small>© ۲۰۲۶ NEXORA — نسخه نمایشی استاتیک؛ سفارش و پرداخت واقعی انجام نمی‌شود.</small><span id="terms">ساخته‌شده برای تجربه‌ای بهتر در خرید تکنولوژی</span></div></footer>
 <button class="chat-launch" id="chatLaunch">✦ <span>دستیار NEXORA</span></button>
-<aside class="chat" id="chatPanel"><div class="chat-head"><div><b>دستیار NEXORA</b><small><i></i> آنلاین در نسخه نمایشی</small></div><button id="chatClose">×</button></div><div class="chat-messages" id="chatMessages"><div class="bot-msg">سلام! 👋 من دستیار نمایشی NEXORA هستم. درباره محصولات یا نحوه خرید چه سؤالی داری؟</div><div class="quick-asks"><button>روش خرید چطوره؟</button><button>چه محصولاتی دارید؟</button></div></div><form id="chatForm"><input id="chatInput" placeholder="پیامت رو بنویس..." autocomplete="off"><button>ارسال</button></form></aside>
-<div class="modal-backdrop" id="modalBackdrop"><section class="cart-modal"><div class="modal-head"><h3>سبد خرید آزمایشی</h3><button id="cartClose">×</button></div><div id="cartItems"></div><div class="cart-total"><span>جمع کل</span><b id="cartTotal">۰ تومان</b></div><button class="primary-btn full" id="demoCheckout">ادامه فرایند آزمایشی</button><small class="demo-note">این نسخه نمایشی است؛ پرداخت و ثبت سفارش واقعی انجام نمی‌شود.</small></section></div>
-<div class="toast" id="toast"></div>
-<script src="assets/app.js"></script>
+<aside class="chat" id="chatPanel"><div class="chat-head"><div><b>دستیار NEXORA</b><small><i></i> راهنمای خودکار</small></div><button id="chatClose">×</button></div><div class="chat-messages" id="chatMessages"><div class="bot-msg">سلام! 👋 من دستیار راهنمای NEXORA هستم. درباره محصولات، دسته‌بندی‌ها یا روش استفاده از فروشگاه بپرس.</div><div class="quick-asks"><button>چه محصولاتی دارید؟</button><button>ارسال و پرداخت</button></div></div><form id="chatForm"><input id="chatInput" placeholder="پیامت رو بنویس..." autocomplete="off"><button>ارسال</button></form></aside>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal cart-modal"><div class="modal-head"><h3 id="cartTitle">سبد خرید</h3><button data-close="cart">×</button></div><div id="cartItems"></div><div class="cart-total"><span>جمع کل</span><b id="cartTotal">۰ تومان</b></div><button class="primary-btn full" id="checkoutOpen">ادامه و ثبت سفارش آزمایشی</button><small class="demo-note">پرداخت واقعی در این نسخه فعال نیست.</small></section></div>
+<div class="modal-backdrop" id="productBackdrop"><section class="modal product-modal" id="productModal"></section></div>
+<div class="modal-backdrop" id="accountBackdrop"><section class="modal account-modal"><div class="modal-head"><h3>حساب کاربری محلی</h3><button data-close="account">×</button></div><p class="muted">این پروفایل فقط روی همین مرورگر ذخیره می‌شود و ورود امن/آنلاین نیست.</p><form id="accountForm"><label>نام شما<input id="accountName" required placeholder="نام و نام خانوادگی"></label><label>شماره تماس<input id="accountPhone" inputmode="tel" placeholder="09xxxxxxxxx"></label><button class="primary-btn full">ذخیره پروفایل</button></form><div id="orderHistory"></div></section></div>
+<div class="modal-backdrop" id="checkoutBackdrop"><section class="modal account-modal"><div class="modal-head"><h3>ثبت سفارش آزمایشی</h3><button data-close="checkout">×</button></div><form id="checkoutForm"><label>نام و نام خانوادگی<input id="checkoutName" required></label><label>شماره تماس<input id="checkoutPhone" required inputmode="tel"></label><label>نشانی تحویل<textarea id="checkoutAddress" required rows="3"></textarea></label><label>روش پرداخت<select id="checkoutPayment"><option>پرداخت هنگام تحویل (نمایشی)</option><option>درگاه آنلاین (غیرفعال در نسخه نمایشی)</option></select></label><button class="primary-btn full">ثبت سفارش آزمایشی</button></form><small class="demo-note">هیچ پرداخت یا ارسال واقعی انجام نمی‌شود.</small></section></div>
+<div class="modal-backdrop" id="wishBackdrop"><section class="modal account-modal"><div class="modal-head"><h3>علاقه‌مندی‌ها</h3><button data-close="wish">×</button></div><div id="wishItems"></div></section></div>
+<div class="toast" id="toast"></div><script src="assets/app.js"></script>
 </body></html>
