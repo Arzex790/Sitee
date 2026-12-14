@@ -7,7 +7,7 @@ if (container) {
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(-10.5, -1.3, 5.65);
+    camera.position.set(0, 4.8, 9.2);
     camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({
@@ -36,17 +36,17 @@ if (container) {
     limeLight.position.set(-4, 1, 2);
     scene.add(limeLight);
 
-    // سلسله‌مراتب مدل:
-    // rootRig: تنظیم جهت ثابت و موقعیت پایه
-    // spinAxis: محور چرخش همگام با اسکرول (از نمای جلو شروع و به نمای جلو ختم می‌شود)
-    // keyboardModel: بدنه و کلیدها که سطح کلیدهایش (+Y محلی) رو به دوربین تنظیم شده است
+    // سلسله‌مراتب:
+    // rootRig: موقعیت و چرخش ثابت حدود ۲۵ درجه به راست (در حالت صاف روبه‌رو)
+    // verticalSpin: چرخش عمودی همگام با اسکرول (یک دور کامل ۳۶۰ درجه)
+    // keyboardModel: بدنه و کلیدها که سطح کلیدهایش رو به بالا/دوربین قرار دارد
     const rootRig = new THREE.Group();
-    const spinAxis = new THREE.Group();
+    const verticalSpin = new THREE.Group();
     const keyboardModel = new THREE.Group();
 
     scene.add(rootRig);
-    rootRig.add(spinAxis);
-    spinAxis.add(keyboardModel);
+    rootRig.add(verticalSpin);
+    verticalSpin.add(keyboardModel);
 
     // مواد و متریال‌ها
     const caseMaterial = new THREE.MeshStandardMaterial({
@@ -156,18 +156,14 @@ if (container) {
     );
     orbitGlow.renderOrder = 3;
     orbitCore.renderOrder = 4;
-    spinAxis.add(orbitGlow, orbitCore);
+    verticalSpin.add(orbitGlow, orbitCore);
 
-    // جهت‌دهی دقیق مدل تا سطح کلیدها هم در ابتدا و هم در پایان رو به دوربین باشد
-    keyboardModel.rotation.set(Math.PI * 0.5, 0, 0);
+    // صاف کردن کیبورد رو به بیننده و چرخش ثابت حدود ۲۵ درجه به راست
+    keyboardModel.rotation.set(0, 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
-    rootRig.rotation.set(
-      THREE.MathUtils.degToRad(15),
-      THREE.MathUtils.degToRad(-20),
-      THREE.MathUtils.degToRad(0)
-    );
+    rootRig.rotation.set(0, THREE.MathUtils.degToRad(-25), 0);
     rootRig.scale.setScalar(1.02);
 
     const updateSize = () => {
@@ -178,7 +174,7 @@ if (container) {
       camera.updateProjectionMatrix();
 
       const isMobile = w < 560;
-      camera.position.set(isMobile ? -13.0 : -10.5, isMobile ? -1.6 : -1.3, isMobile ? 7.0 : 5.65);
+      camera.position.set(0, isMobile ? 5.8 : 4.8, isMobile ? 11.4 : 9.2);
       camera.lookAt(0, 0, 0);
     };
     updateSize();
@@ -208,15 +204,15 @@ if (container) {
       scrollCurrent += (scrollTarget - scrollCurrent) * 0.055;
 
       if (!prefersReducedMotion) {
-        // چرخش کامل 360 درجه از زاویه شروع (0) تا پایان (2π) تا هر دو سر بازه نمای جلو باشند
-        spinAxis.rotation.y = scrollCurrent * FULL_TURN;
+        // چرخش عمودی (حول محور X) با اسکرول؛ در ابتدا (0) و انتها (2π) دقیقاً روبه‌روی کلیدها می‌ماند
+        verticalSpin.rotation.x = scrollCurrent * FULL_TURN;
         rootRig.position.set(
           basePosition.x,
           basePosition.y + Math.sin(elapsed * 0.8) * 0.055,
           basePosition.z
         );
       } else {
-        spinAxis.rotation.y = 0;
+        verticalSpin.rotation.x = 0;
         rootRig.position.copy(basePosition);
       }
 
