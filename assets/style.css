@@ -76,3 +76,16 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#7555c40d,transparent 32
 @media(max-width:800px){.keyboard-stage{height:340px;order:0}.hero{grid-template-columns:1fr;gap:8px}.hero>div:first-child{order:1}.keyboard-stage{order:0}.hero-stats{margin-top:30px}}
 @media(max-width:620px){.keyboard-stage{height:280px;width:100%;margin-inline:auto}.keyboard-caption{font-size:8px;bottom:2px}}
 @media(prefers-reduced-motion:reduce){.keyboard-stage:before{animation:none}}
+
+
+/* NEXORA brand refinement: shared purple NEX, distinct hero/about logo treatments */
+.promo-art .brand-mark{display:flex;align-items:center;justify-content:center;gap:0;direction:ltr}
+.promo-art .brand-mark .brand-nex{color:#b69aff;background:linear-gradient(115deg,#d9c9ff 5%,#a78bfa 48%,#805be8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 22px #a78bfa70}
+.promo-art .brand-mark .brand-ora{color:#f4f0ff;-webkit-text-fill-color:#f4f0ff}
+/* First logo: open orbital emblem instead of a second identical glass plaque. */
+.promo-art--signature:after{content:"";position:absolute;width:250px;height:150px;border:1px solid #a78bfa70;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 24px #a78bfa24,inset 0 0 22px #a78bfa12;pointer-events:none}
+.promo-art--signature:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #c4b5fd2e;border-radius:50%;transform:rotate(28deg) scaleX(1.35);background:radial-gradient(circle,#a78bfa18,transparent 68%);filter:none;animation:brandAura 6s ease-in-out infinite alternate}
+.promo-art--signature .brand-mark{min-width:0;min-height:0;padding:16px 8px;border:0;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none;font-size:clamp(34px,4vw,48px);letter-spacing:7px;text-shadow:0 0 28px #a78bfa45;animation:brandFloat 5s ease-in-out infinite}
+.promo-art--signature .brand-mark:before{content:"N";top:-25px;width:25px;height:25px;border-radius:50%;font-size:11px}
+.promo-art--glass .brand-mark{gap:0}
+@media(max-width:620px){.promo-art--signature:after{width:210px;height:125px}.promo-art--signature:before{width:175px;height:175px}.promo-art--signature .brand-mark{font-size:34px;min-width:0;min-height:0}}

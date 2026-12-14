@@ -24,7 +24,9 @@ if (host) {
     lime.position.set(-4, 1, 2); scene.add(lime);
 
     const rig = new THREE.Group(); scene.add(rig);
-    const board = new THREE.Group(); rig.add(board);
+    // The inner assembly spins around the keyboard's long axis.
+    const spin = new THREE.Group(); rig.add(spin);
+    const board = new THREE.Group(); spin.add(board);
     const caseMat = new THREE.MeshStandardMaterial({color:0x242333,metalness:.78,roughness:.27});
     const darkMat = new THREE.MeshStandardMaterial({color:0x11131d,metalness:.35,roughness:.38});
     const edgeMat = new THREE.MeshStandardMaterial({color:0x8e73d8,metalness:.72,roughness:.24,emissive:0x27134b,emissiveIntensity:.55});
@@ -60,15 +62,37 @@ if (host) {
     const spaceTop=new THREE.Mesh(new THREE.BoxGeometry(1.98,.018,.365),new THREE.MeshStandardMaterial({color:0x9b82d4,emissive:0x39245e,emissiveIntensity:.5,roughness:.25}));
     spaceTop.position.set(0,.43,1.02); board.add(spaceTop);
 
-    const halo=new THREE.Mesh(new THREE.TorusGeometry(4.4,.009,8,120),new THREE.MeshBasicMaterial({color:0x9a78ef,transparent:true,opacity:.35}));
-    halo.rotation.x=Math.PI/2.2; halo.position.y=-.55; rig.add(halo);
+    // Purple orbital ribbon: a 3-turn helix that physically wraps around the keyboard.
+    // The two layered tubes create a soft glow without looking like flat drawn lines.
+    const orbitPoints = [];
+    const orbitTurns = 3;
+    const orbitSteps = 720;
+    for (let i = 0; i <= orbitSteps; i++) {
+      const u = i / orbitSteps;
+      const x = -4.28 + u * 8.56;
+      const a = u * Math.PI * 2 * orbitTurns - Math.PI * .22;
+      const radius = 1.92 + .10 * Math.sin(u * Math.PI * 2);
+      orbitPoints.push(new THREE.Vector3(x, Math.cos(a) * radius, Math.sin(a) * radius));
+    }
+    const orbitCurve = new THREE.CatmullRomCurve3(orbitPoints, false, 'centripetal');
+    const orbitGlow = new THREE.Mesh(
+      new THREE.TubeGeometry(orbitCurve, orbitSteps, .052, 8, false),
+      new THREE.MeshBasicMaterial({color:0x8e55ff, transparent:true, opacity:.17, depthWrite:false})
+    );
+    const orbitCore = new THREE.Mesh(
+      new THREE.TubeGeometry(orbitCurve, orbitSteps, .014, 7, false),
+      new THREE.MeshBasicMaterial({color:0xc7a8ff, transparent:true, opacity:.82, depthWrite:false})
+    );
+    orbitGlow.renderOrder = 3; orbitCore.renderOrder = 4;
+    spin.add(orbitGlow, orbitCore);
     // Initial hero pose: show the keycaps toward the viewer, with only a subtle three-quarter turn.
     // Opening pose: 35° forward tilt (far/top edge away, near/bottom edge toward viewer)
     // plus a 35° rightward three-quarter turn. Scroll spins around the vertical axis
     // and returns to this exact pose after one full revolution.
     const baseX = THREE.MathUtils.degToRad(35);
     const baseY = THREE.MathUtils.degToRad(-35);
-    const baseZ = 0;
+    // Stand the keyboard upright and lean its top toward screen-right, matching the sketch.
+    const baseZ = THREE.MathUtils.degToRad(75);
     rig.rotation.set(baseX, baseY, baseZ);
     rig.scale.setScalar(1.02);
 
@@ -95,12 +119,12 @@ if (host) {
       current += (target-current)*.055;
       if(!reduced){
         // One complete 360-degree turn over the scroll range, returning exactly to the opening pose.
-        rig.rotation.y=baseY + current*Math.PI*2;
-        rig.rotation.x=baseX + Math.sin(current*Math.PI*2)*.035;
-        rig.rotation.z=baseZ + Math.sin(current*Math.PI*2)*.012;
+        rig.rotation.set(baseX, baseY, baseZ);
+        // One full revolution around the keyboard's own long (vertical-in-scene) axis.
+        spin.rotation.x = current * Math.PI * 2;
         rig.position.y=Math.sin(t*.8)*.055;
-        halo.rotation.z=t*.08;
-      } else { rig.rotation.set(baseX, baseY, baseZ); }
+        
+      } else { rig.rotation.set(baseX, baseY, baseZ); spin.rotation.x = 0; }
       renderer.render(scene,camera);
     };
     host.closest('.hero-art')?.classList.add('is-ready');
