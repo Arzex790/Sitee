@@ -43,3 +43,23 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#7555c40d,transparent 32
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
 .admin-stats{margin-top:5px}.admin-stats .panel{padding:22px;border-radius:16px;background:#141923;border:1px solid #ffffff14}.admin-stats h2{font-size:30px;margin:6px 0 0;color:#b7f36b}
+
+/* NEXORA requested refinements: centered premium brand panel, category motion, mobile nav */
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:30px;align-items:center}
+.promo>div:first-child{grid-column:1;grid-row:1}
+.promo-art{grid-column:2;grid-row:1;width:100%;height:250px;display:grid;place-items:center;justify-self:center;isolation:isolate}
+.promo-art:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#a78bfa40 0%,#8d69e91b 42%,transparent 72%);filter:blur(15px);z-index:-2;animation:brandAura 5s ease-in-out infinite alternate}
+.promo-art:after{content:"";position:absolute;width:235px;height:125px;border:1px solid #bba7ff42;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 35px #a78bfa18,inset 0 0 25px #a78bfa0c;z-index:-1}
+.promo-art .brand-mark{position:relative;display:grid;place-items:center;min-width:min(310px,100%);min-height:130px;padding:24px 32px;border:1px solid #ffffff30;border-radius:26px;background:linear-gradient(135deg,rgba(167,139,250,.20),rgba(255,255,255,.055) 48%,rgba(120,98,190,.12));backdrop-filter:blur(18px);color:#f4f0ff;font-size:clamp(28px,3vw,42px);font-weight:900;letter-spacing:6px;direction:ltr;text-shadow:0 0 18px #c4b5fd9c,0 0 42px #a78bfa65;box-shadow:inset 0 1px 0 #ffffff30,inset 0 -18px 35px #a78bfa0b,0 22px 65px #0007,0 0 42px #a78bfa20;animation:brandFloat 5s ease-in-out infinite}
+.promo-art .brand-mark:before{content:"N";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:29px;height:29px;display:grid;place-items:center;border:1px solid #c4b5fd88;border-radius:10px;background:#171426;color:#c4b5fd;font-size:13px;letter-spacing:0;box-shadow:0 0 20px #a78bfa55}
+.category-card{isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease,background .35s ease}
+.category-card:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(125deg,transparent 15%,#b69aff35 48%,transparent 78%);opacity:0;transform:translateX(-35%);transition:opacity .4s ease,transform .6s ease;z-index:-1}
+.category-card:after{transition:transform .4s ease,background .4s ease,box-shadow .4s ease}
+.category-card .cat-icon{transition:transform .35s ease,text-shadow .35s ease}
+.category-card:hover,.category-card:focus-visible{transform:translateY(-7px);border-color:#b69aff9c;background:linear-gradient(140deg,#211d33,#111722);box-shadow:0 18px 45px #0008,0 0 28px #a78bfa22}
+.category-card:hover:before,.category-card:focus-visible:before{opacity:1;transform:translateX(25%)}
+.category-card:hover:after,.category-card:focus-visible:after{transform:scale(1.45);background:#a78bfa35;box-shadow:0 0 32px #a78bfa45}
+.category-card:hover .cat-icon,.category-card:focus-visible .cat-icon{transform:translateY(-4px) scale(1.12);text-shadow:0 0 20px #b7f36b88}
+@keyframes brandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes brandAura{from{transform:scale(.88);opacity:.65}to{transform:scale(1.12);opacity:1}}
+@media(max-width:620px){.promo{display:flex;flex-direction:column;gap:12px;text-align:center;padding:26px 18px}.promo>div:first-child{order:1}.promo-art{display:grid;order:2;width:100%;height:190px;margin:0}.promo-art .brand-mark{min-width:min(270px,90%);min-height:105px;font-size:30px}.promo h2{font-size:25px}.category-card:active{transform:scale(.975);border-color:#b69aff99}.category-card:hover{transform:translateY(-3px)}}

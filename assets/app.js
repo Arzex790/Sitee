@@ -28,7 +28,19 @@ function initAccount(){if(!$("#accountForm"))return;$("#accountName").value=prof
 function initCheckout(){let form=$("#checkoutForm");if(!form)return;$("#checkoutName").value=profile.name||"";$("#checkoutPhone").value=profile.phone||"";form.onsubmit=e=>{e.preventDefault();let total=Object.entries(cart).reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);if(!total)return;let order={code:"NX"+Date.now().toString().slice(-7),date:new Date().toLocaleDateString("fa-IR"),total,status:"ثبت آزمایشی",name:$("#checkoutName").value,phone:$("#checkoutPhone").value,address:$("#checkoutAddress").value};orders.unshift(order);save("nx_orders",orders);profile={name:order.name,phone:order.phone};save("nx_profile",profile);cart={};save("nx_cart",cart);count();$("#checkoutResult").innerHTML=`<div class="empty">سفارش آزمایشی ${order.code} ثبت شد. هیچ پرداخت یا ارسال واقعی انجام نشده است.</div>`;form.reset()}}
 function initChat(){let launch=$("#chatLaunch"),panel=$("#chatPanel");if(!launch||!panel)return;launch.onclick=()=>panel.classList.toggle("open");$("#chatClose").onclick=()=>panel.classList.remove("open");let reply=t=>/سلام|درود/.test(t)?"سلام! چطور می‌تونم راهنماییت کنم؟":/قیمت|تخفیف/.test(t)?"قیمت‌های این نسخه نمونه هستند. در فروشگاه می‌توانی محصولات را مرتب کنی.":/ارسال|پرداخت|خرید|سفارش/.test(t)?"این نسخه نمایشی است و پرداخت یا ارسال واقعی ندارد.":/محصول|هدفون|موبایل|لپ/.test(t)?"محصولات در چهار دسته موبایل، صوتی، گجت و کامپیوتر قرار دارند.":"درباره محصولات، سبد خرید یا امکانات نسخه نمایشی سؤال کن.";$("#chatForm").onsubmit=e=>{e.preventDefault();let t=$("#chatInput").value;if(!t.trim())return;$("#chatInput").value="";let box=$("#chatMessages"),safe=t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));box.insertAdjacentHTML("beforeend",`<div class="user-msg">${safe}</div><div class="bot-msg">${reply(t)}</div>`);box.scrollTop=box.scrollHeight}}
 document.addEventListener("click",e=>{let a=e.target.closest("[data-add]");if(a)add(+a.dataset.add);let w=e.target.closest("[data-wish]");if(w){let id=+w.dataset.wish;wishes=wishes.includes(id)?wishes.filter(x=>x!==id):[...wishes,id];save("nx_wishes",wishes);count();toast("علاقه‌مندی‌ها به‌روزرسانی شد");if($("#productGrid"))initShop();if($("#favoriteGrid"))renderGrid("#favoriteGrid",products.filter(p=>wishes.includes(p.id)))}});
-$("#menuBtn")?.addEventListener("click",()=>$("#mainNav")?.classList.toggle("open"));$$("nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav")?.classList.remove("open")));
+const menuButton=$("#menuBtn"),mainNav=$("#mainNav");
+if(menuButton&&mainNav){
+  menuButton.setAttribute("type","button");
+  menuButton.setAttribute("aria-label","باز و بسته کردن منو");
+  menuButton.setAttribute("aria-controls","mainNav");
+  menuButton.setAttribute("aria-expanded","false");
+  const closeMenu=()=>{mainNav.classList.remove("open");menuButton.setAttribute("aria-expanded","false")};
+  menuButton.addEventListener("click",()=>{const opened=mainNav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(opened))});
+  mainNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+  document.addEventListener("click",e=>{if(!mainNav.contains(e.target)&&!menuButton.contains(e.target))closeMenu()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+  window.addEventListener("resize",()=>{if(window.innerWidth>620)closeMenu()});
+}
 $("#newsletterForm")?.addEventListener("submit",e=>{e.preventDefault();toast("در نسخه نمایشی عضویت ثبت واقعی نمی‌شود");e.target.reset()});
 $("#contactForm")?.addEventListener("submit",e=>{e.preventDefault();toast("فرم نمایشی است و پیام ارسال نشد");e.target.reset()});
 count();initShop();initProduct();initCart();initAccount();initCheckout();initChat();
