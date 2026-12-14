@@ -149,8 +149,8 @@ if (container) {
     orbitCore.renderOrder = 4;
     backflipSpin.add(orbitGlow, orbitCore);
 
-    // بازگرداندن نصف مقدار اضافه‌شده به بالا (از 32 به 26 درجه)
-    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(26), 0, 0);
+    // ۴ درجه دیگر به بالا (از 26 به 22 درجه)
+    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(22), 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
@@ -191,7 +191,7 @@ if (container) {
     handleScroll();
 
     const clock = new THREE.Clock();
-    const SCROLL_ROTATION = Math.PI * 2 * 2; // دو برابر چرخش با اسکرول
+    const SCROLL_ROTATION = Math.PI * 2 * 2;
 
     const animate = () => {
       requestAnimationFrame(animate);
