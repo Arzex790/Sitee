@@ -149,8 +149,8 @@ if (container) {
     orbitCore.renderOrder = 4;
     backflipSpin.add(orbitGlow, orbitCore);
 
-    // زاویه حالت اولیه روی 40 درجه
-    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(40), 0, 0);
+    // زاویه حالت اولیه روی 20 درجه
+    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(20), 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
