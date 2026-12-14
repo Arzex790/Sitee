@@ -32,3 +32,7 @@ $("#menuBtn")?.addEventListener("click",()=>$("#mainNav")?.classList.toggle("ope
 $("#newsletterForm")?.addEventListener("submit",e=>{e.preventDefault();toast("در نسخه نمایشی عضویت ثبت واقعی نمی‌شود");e.target.reset()});
 $("#contactForm")?.addEventListener("submit",e=>{e.preventDefault();toast("فرم نمایشی است و پیام ارسال نشد");e.target.reset()});
 count();initShop();initProduct();initCart();initAccount();initCheckout();initChat();
+
+// Subtle cursor glow and reveal effects (desktop only)
+if(matchMedia("(pointer:fine)").matches){const glow=document.createElement("div");glow.className="cursor-glow";document.body.appendChild(glow);document.body.classList.add("has-cursor-glow");document.addEventListener("pointermove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px"});document.addEventListener("pointerleave",()=>glow.style.opacity="0");document.addEventListener("pointerenter",()=>glow.style.opacity="1")}
+const revealItems=document.querySelectorAll(".section,.trust,.promo,.category-card,.product-card,.features article,.page-hero");revealItems.forEach(el=>el.classList.add("reveal-on-scroll"));if("IntersectionObserver" in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.08});revealItems.forEach(el=>revealObserver.observe(el))}else revealItems.forEach(el=>el.classList.add("is-visible"));

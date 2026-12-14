@@ -18,3 +18,28 @@
 .cart-total{display:flex;justify-content:space-between;padding:18px 0;font-size:14px}.status{display:inline-block;padding:4px 10px;border-radius:20px;background:#b7f36b20;color:#b7f36b;font-size:10px}
 .order-item{font-size:11px;color:#aeb6c4;border-top:1px solid #ffffff14;padding:10px 0}
 @media(max-width:620px){.page-hero{padding:34px 0 15px}.page-hero h1{font-size:29px}.page-layout,.product-detail{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full-field{grid-column:auto}.detail-art{min-height:230px;font-size:90px}}
+
+/* NEXORA visual refinement */
+.icon-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding:0;vertical-align:middle}
+.icon-btn{font-size:21px}.icon-btn small{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;display:grid;place-items:center;background:#b7f36b;color:#10130c;border-radius:20px;padding:0 3px;line-height:1}
+.menu-btn{font-size:19px}.cart-btn,.primary-btn,.add-btn,.chat-launch{transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.cart-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.primary-btn,.add-btn{box-shadow:0 6px 24px #a78bfa20}.primary-btn:hover,.add-btn:hover,.cart-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px #a78bfa35}
+.icon-btn,.menu-btn{backdrop-filter:blur(12px)}
+body{background-image:radial-gradient(ellipse at 12% 8%,#7555c40d,transparent 32%),radial-gradient(ellipse at 90% 42%,#9a70ff0a,transparent 30%)}
+.header{background:rgba(9,11,16,.78)}
+.logo{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.2;text-shadow:0 0 22px #a78bfa18}.logo span{display:inline-block}
+.hero-art:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#8c65ff22;filter:blur(65px);animation:ambientPulse 5s ease-in-out infinite alternate}
+.hero-art .hero-device{position:relative;z-index:2;font-size:150px;font-weight:900;color:#b7f36b;text-shadow:0 0 25px #b7f36b55,0 0 75px #a78bfa55;animation:floatN 5s ease-in-out infinite}
+.hero-art .hero-device:after{content:"EXORA";font-size:22px;letter-spacing:7px;color:#e8e4f8;display:block;text-align:center;margin-top:-22px;text-shadow:0 0 20px #a78bfa55}
+.promo-art{filter:drop-shadow(0 15px 35px #a78bfa20)}
+.category-card,.product-card,.promo,.features article,.panel,.side-panel{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.category-card:hover,.product-card:hover{box-shadow:0 18px 42px #0005,0 0 25px #a78bfa12}
+.product-art .emoji{transition:transform .3s ease,filter .3s ease}.product-card:hover .product-art .emoji{transform:scale(1.09);filter:drop-shadow(0 18px 22px #a78bfa35)}
+.primary-btn:focus-visible,.icon-btn:focus-visible,.cart-btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #b7f36b;outline-offset:3px}
+.cursor-glow{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;pointer-events:none;z-index:9999;background:#a78bfa55;box-shadow:0 0 12px 5px #9b70ff55,0 0 28px 10px #9b70ff22;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s ease}
+@keyframes ambientPulse{from{transform:scale(.88);opacity:.55}to{transform:scale(1.15);opacity:1}}
+@keyframes floatN{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+@media (pointer:fine){body.has-cursor-glow{cursor:auto}body.has-cursor-glow .cursor-glow{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+.admin-stats{margin-top:5px}.admin-stats .panel{padding:22px;border-radius:16px;background:#141923;border:1px solid #ffffff14}.admin-stats h2{font-size:30px;margin:6px 0 0;color:#b7f36b}
