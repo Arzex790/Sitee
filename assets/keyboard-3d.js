@@ -149,8 +149,8 @@ if (container) {
     orbitCore.renderOrder = 4;
     backflipSpin.add(orbitGlow, orbitCore);
 
-    // حالت اولیه با کمی چرخش بیشتر به سمت پایین
-    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(32), 0, 0);
+    // بازگرداندن نصف مقدار اضافه‌شده به بالا (از 32 به 26 درجه)
+    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(26), 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
