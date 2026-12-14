@@ -149,8 +149,8 @@ if (container) {
     orbitCore.renderOrder = 4;
     backflipSpin.add(orbitGlow, orbitCore);
 
-    // زاویه حالت اولیه روی 25 درجه
-    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(25), 0, 0);
+    // زاویه حالت اولیه روی 20 درجه
+    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(20), 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
@@ -159,4 +159,65 @@ if (container) {
       THREE.MathUtils.degToRad(-20),
       THREE.MathUtils.degToRad(0)
     );
-    root
+    rootRig.scale.setScalar(1.02);
+
+    const updateSize = () => {
+      const w = Math.max(1, container.clientWidth);
+      const h = Math.max(1, container.clientHeight);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+
+      const isMobile = w < 560;
+      camera.position.set(isMobile ? -13.0 : -10.5, isMobile ? -1.6 : -1.3, isMobile ? 7.0 : 5.65);
+      camera.lookAt(0, 0, 0);
+    };
+    updateSize();
+    window.addEventListener('resize', updateSize, { passive: true });
+
+    const heroSection = container.closest('.hero');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollTarget = 0;
+    let scrollCurrent = 0;
+
+    const handleScroll = () => {
+      if (!heroSection) return;
+      const rect = heroSection.getBoundingClientRect();
+      const scrollableDistance = Math.max(1, heroSection.offsetHeight - window.innerHeight * 0.35);
+      scrollTarget = THREE.MathUtils.clamp((window.innerHeight * 0.55 - rect.top) / scrollableDistance, 0, 1);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    const clock = new THREE.Clock();
+    const SCROLL_ROTATION = Math.PI * 2 * 4;
+
+    const animate = () => {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+      scrollCurrent += (scrollTarget - scrollCurrent) * 0.055;
+
+      if (!prefersReducedMotion) {
+        backflipSpin.rotation.x = scrollCurrent * SCROLL_ROTATION;
+        backflipSpin.rotation.y = 0;
+        rootRig.position.set(
+          basePosition.x,
+          basePosition.y + Math.sin(elapsed * 0.8) * 0.055,
+          basePosition.z
+        );
+      } else {
+        backflipSpin.rotation.x = 0;
+        backflipSpin.rotation.y = 0;
+        rootRig.position.copy(basePosition);
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    container.closest('.hero-art')?.classList.add('is-ready');
+    animate();
+  } catch (err) {
+    console.warn('3D keyboard initialization failed:', err);
+  }
+}
