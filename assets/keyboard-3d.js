@@ -122,10 +122,10 @@ if (host) {
       const t=clock.getElapsedTime();
       current += (target-current)*.055;
       if(!reduced){
-        // One complete 360-degree turn over the scroll range, returning exactly to the opening pose.
+        // Two complete 360-degree turns over the scroll range, so the front-facing pose returns halfway and at the end.
         rig.rotation.set(baseX, baseY, baseZ);
-        // One full revolution around the keyboard's own long (vertical-in-scene) axis.
-        spin.rotation.x = current * Math.PI * 2;
+        // Two full revolutions around the keyboard's own long (vertical-in-scene) axis; the axis and rig pose remain unchanged.
+        spin.rotation.x = current * Math.PI * 4;
         rig.position.y=Math.sin(t*.8)*.055;
         
       } else { rig.rotation.set(baseX, baseY, baseZ); spin.rotation.x = 0; }
