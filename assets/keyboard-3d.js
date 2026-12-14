@@ -1,70 +1,93 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const host = document.getElementById('keyboard3d');
-if (host) {
+const container = document.getElementById('keyboard3d');
+
+if (container) {
   try {
     const scene = new THREE.Scene();
+
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
     camera.position.set(-10.5, -1.3, 5.65);
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
-    host.appendChild(renderer.domElement);
+    container.appendChild(renderer.domElement);
 
+    // نورپردازی صحنه
     scene.add(new THREE.AmbientLight(0xb9b1dc, 1.8));
+
     const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
     keyLight.position.set(-4, 7, 5);
     scene.add(keyLight);
-    const purple = new THREE.PointLight(0x9b70ff, 34, 12);
-    purple.position.set(3, 2, -2);
-    scene.add(purple);
-    const lime = new THREE.PointLight(0xb7f36b, 12, 9);
-    lime.position.set(-4, 1, 2);
-    scene.add(lime);
 
-    const rig = new THREE.Group();
-    scene.add(rig);
+    const purpleLight = new THREE.PointLight(0x9b70ff, 34, 12);
+    purpleLight.position.set(3, 2, -2);
+    scene.add(purpleLight);
 
-    // محور چرخش اصلی کیبورد حفظ شده است
-    const spin = new THREE.Group();
-    rig.add(spin);
+    const limeLight = new THREE.PointLight(0xb7f36b, 12, 9);
+    limeLight.position.set(-4, 1, 2);
+    scene.add(limeLight);
 
-    const board = new THREE.Group();
-    spin.add(board);
+    // سلسله‌مراتب مدل:
+    // rootRig: تنظیم جهت ثابت و موقعیت پایه
+    // spinAxis: محور چرخش همگام با اسکرول (از نمای جلو شروع و به نمای جلو ختم می‌شود)
+    // keyboardModel: بدنه و کلیدها که سطح کلیدهایش (+Y محلی) رو به دوربین تنظیم شده است
+    const rootRig = new THREE.Group();
+    const spinAxis = new THREE.Group();
+    const keyboardModel = new THREE.Group();
 
-    const caseMat = new THREE.MeshStandardMaterial({ color: 0x242333, metalness: 0.78, roughness: 0.27 });
-    const darkMat = new THREE.MeshStandardMaterial({ color: 0x11131d, metalness: 0.35, roughness: 0.38 });
-    const edgeMat = new THREE.MeshStandardMaterial({
+    scene.add(rootRig);
+    rootRig.add(spinAxis);
+    spinAxis.add(keyboardModel);
+
+    // مواد و متریال‌ها
+    const caseMaterial = new THREE.MeshStandardMaterial({
+      color: 0x242333,
+      metalness: 0.78,
+      roughness: 0.27
+    });
+    const plateMaterial = new THREE.MeshStandardMaterial({
+      color: 0x11131d,
+      metalness: 0.35,
+      roughness: 0.38
+    });
+    const underglowMaterial = new THREE.MeshStandardMaterial({
       color: 0x8e73d8,
       metalness: 0.72,
       roughness: 0.24,
       emissive: 0x27134b,
       emissiveIntensity: 0.55
     });
-    const keyMats = [
+    const keycapMaterials = [
       new THREE.MeshStandardMaterial({ color: 0x353247, metalness: 0.3, roughness: 0.3 }),
       new THREE.MeshStandardMaterial({ color: 0x51436f, metalness: 0.35, roughness: 0.28 }),
       new THREE.MeshStandardMaterial({ color: 0x293342, metalness: 0.32, roughness: 0.3 })
     ];
 
-    const base = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.42, 2.85), caseMat);
-    base.position.y = -0.12;
-    board.add(base);
+    // بدنه اصلی، صفحه‌کلید و نور زیرین
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.42, 2.85), caseMaterial);
+    chassis.position.y = -0.12;
+    keyboardModel.add(chassis);
 
-    const inset = new THREE.Mesh(new THREE.BoxGeometry(7.28, 0.12, 2.64), darkMat);
-    inset.position.y = 0.12;
-    board.add(inset);
+    const topPlate = new THREE.Mesh(new THREE.BoxGeometry(7.28, 0.12, 2.64), plateMaterial);
+    topPlate.position.y = 0.12;
+    keyboardModel.add(topPlate);
 
-    const underglow = new THREE.Mesh(new THREE.BoxGeometry(7.36, 0.055, 2.7), edgeMat);
+    const underglow = new THREE.Mesh(new THREE.BoxGeometry(7.36, 0.055, 2.7), underglowMaterial);
     underglow.position.y = -0.29;
-    board.add(underglow);
+    keyboardModel.add(underglow);
 
-    const keyGeo = new THREE.BoxGeometry(0.405, 0.22, 0.405);
-    const topGeo = new THREE.BoxGeometry(0.365, 0.018, 0.365);
+    // ساخت کلیدها
+    const capGeo = new THREE.BoxGeometry(0.405, 0.22, 0.405);
+    const legendGeo = new THREE.BoxGeometry(0.365, 0.018, 0.365);
     const rows = 5;
     const cols = 15;
 
@@ -72,32 +95,33 @@ if (host) {
       for (let c = 0; c < cols; c++) {
         const x = (c - (cols - 1) / 2) * 0.465 + (r === 3 ? 0.08 : 0);
         const z = (r - (rows - 1) / 2) * 0.49;
-        const mat = keyMats[(r * 3 + c) % keyMats.length];
+        const capMat = keycapMaterials[(r * 3 + c) % keycapMaterials.length];
 
-        const cap = new THREE.Mesh(keyGeo, mat);
+        const cap = new THREE.Mesh(capGeo, capMat);
         cap.position.set(x, 0.31, z);
-        board.add(cap);
+        keyboardModel.add(cap);
 
-        const top = new THREE.Mesh(
-          topGeo,
-          new THREE.MeshStandardMaterial({
-            color: (r + c) % 7 === 0 ? 0xb7f36b : 0xc9b9f4,
-            emissive: (r + c) % 7 === 0 ? 0x4a6b1b : 0x2a174c,
-            emissiveIntensity: 0.48,
-            metalness: 0.25,
-            roughness: 0.28
-          })
-        );
+        const isAccent = (r + c) % 7 === 0;
+        const topMat = new THREE.MeshStandardMaterial({
+          color: isAccent ? 0xb7f36b : 0xc9b9f4,
+          emissive: isAccent ? 0x4a6b1b : 0x2a174c,
+          emissiveIntensity: 0.48,
+          metalness: 0.25,
+          roughness: 0.28
+        });
+
+        const top = new THREE.Mesh(legendGeo, topMat);
         top.position.set(x, 0.43, z);
-        board.add(top);
+        keyboardModel.add(top);
       }
     }
 
-    const space = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.22, 0.405), keyMats[1]);
-    space.position.set(0, 0.31, 1.02);
-    board.add(space);
+    // کلید Spacebar
+    const spacebar = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.22, 0.405), keycapMaterials[1]);
+    spacebar.position.set(0, 0.31, 1.02);
+    keyboardModel.add(spacebar);
 
-    const spaceTop = new THREE.Mesh(
+    const spacebarTop = new THREE.Mesh(
       new THREE.BoxGeometry(1.98, 0.018, 0.365),
       new THREE.MeshStandardMaterial({
         color: 0x9b82d4,
@@ -106,19 +130,21 @@ if (host) {
         roughness: 0.25
       })
     );
-    spaceTop.position.set(0, 0.43, 1.02);
-    board.add(spaceTop);
+    spacebarTop.position.set(0, 0.43, 1.02);
+    keyboardModel.add(spacebarTop);
 
+    // حلقه مداری مارپیچ اطراف کیبورد
     const orbitPoints = [];
     const orbitTurns = 3;
     const orbitSteps = 720;
     for (let i = 0; i <= orbitSteps; i++) {
       const u = i / orbitSteps;
       const x = -4.28 + u * 8.56;
-      const a = u * Math.PI * 2 * orbitTurns - Math.PI * 0.22;
+      const angle = u * Math.PI * 2 * orbitTurns - Math.PI * 0.22;
       const radius = 1.92 + 0.1 * Math.sin(u * Math.PI * 2);
-      orbitPoints.push(new THREE.Vector3(x, Math.cos(a) * radius, Math.sin(a) * radius));
+      orbitPoints.push(new THREE.Vector3(x, Math.cos(angle) * radius, Math.sin(angle) * radius));
     }
+
     const orbitCurve = new THREE.CatmullRomCurve3(orbitPoints, false, 'centripetal');
     const orbitGlow = new THREE.Mesh(
       new THREE.TubeGeometry(orbitCurve, orbitSteps, 0.052, 8, false),
@@ -130,73 +156,76 @@ if (host) {
     );
     orbitGlow.renderOrder = 3;
     orbitCore.renderOrder = 4;
-    spin.add(orbitGlow, orbitCore);
+    spinAxis.add(orbitGlow, orbitCore);
 
-    // زاویه پایه و محور چرخش بدون تغییر؛ فقط جهت شروع/پایان روی نمای روبه‌روی کلیدها قفل شده است
-    const baseX = THREE.MathUtils.degToRad(35);
-    const baseY = THREE.MathUtils.degToRad(-35);
-    const baseZ = THREE.MathUtils.degToRad(75);
-    const frontFacingOffsetX = THREE.MathUtils.degToRad(90);
+    // جهت‌دهی دقیق مدل تا سطح کلیدها هم در ابتدا و هم در پایان رو به دوربین باشد
+    keyboardModel.rotation.set(Math.PI * 0.5, 0, 0);
+
     const basePosition = new THREE.Vector3(0, 0, 0);
+    rootRig.position.copy(basePosition);
+    rootRig.rotation.set(
+      THREE.MathUtils.degToRad(15),
+      THREE.MathUtils.degToRad(-20),
+      THREE.MathUtils.degToRad(0)
+    );
+    rootRig.scale.setScalar(1.02);
 
-    rig.rotation.set(baseX, baseY, baseZ);
-    rig.position.copy(basePosition);
-    rig.scale.setScalar(1.02);
-
-    const resize = () => {
-      const w = Math.max(1, host.clientWidth);
-      const h = Math.max(1, host.clientHeight);
+    const updateSize = () => {
+      const w = Math.max(1, container.clientWidth);
+      const h = Math.max(1, container.clientHeight);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      const mobile = w < 560;
-      camera.position.set(mobile ? -13.0 : -10.5, mobile ? -1.6 : -1.3, mobile ? 7.0 : 5.65);
+
+      const isMobile = w < 560;
+      camera.position.set(isMobile ? -13.0 : -10.5, isMobile ? -1.6 : -1.3, isMobile ? 7.0 : 5.65);
       camera.lookAt(0, 0, 0);
     };
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
+    updateSize();
+    window.addEventListener('resize', updateSize, { passive: true });
 
-    const hero = host.closest('.hero');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let target = 0;
-    let current = 0;
+    const heroSection = container.closest('.hero');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollTarget = 0;
+    let scrollCurrent = 0;
 
-    const updateScroll = () => {
-      if (!hero) return;
-      const rect = hero.getBoundingClientRect();
-      const travel = Math.max(1, hero.offsetHeight - window.innerHeight * 0.35);
-      target = THREE.MathUtils.clamp((window.innerHeight * 0.55 - rect.top) / travel, 0, 1);
+    const handleScroll = () => {
+      if (!heroSection) return;
+      const rect = heroSection.getBoundingClientRect();
+      const scrollableDistance = Math.max(1, heroSection.offsetHeight - window.innerHeight * 0.35);
+      scrollTarget = THREE.MathUtils.clamp((window.innerHeight * 0.55 - rect.top) / scrollableDistance, 0, 1);
     };
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    updateScroll();
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
 
     const clock = new THREE.Clock();
-    const render = () => {
-      requestAnimationFrame(render);
-      const t = clock.getElapsedTime();
-      current += (target - current) * 0.055;
+    const FULL_TURN = Math.PI * 2;
 
-      if (!reduced) {
-        rig.rotation.set(baseX, baseY, baseZ);
-        // چرخش به چپ با حفظ محور چرخش؛ شروع و پایان دقیقاً روی نمای جلو
-        spin.rotation.x = frontFacingOffsetX - current * Math.PI * 2;
-        rig.position.set(
+    const animate = () => {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+      scrollCurrent += (scrollTarget - scrollCurrent) * 0.055;
+
+      if (!prefersReducedMotion) {
+        // چرخش کامل 360 درجه از زاویه شروع (0) تا پایان (2π) تا هر دو سر بازه نمای جلو باشند
+        spinAxis.rotation.y = scrollCurrent * FULL_TURN;
+        rootRig.position.set(
           basePosition.x,
-          basePosition.y + Math.sin(t * 0.8) * 0.055,
+          basePosition.y + Math.sin(elapsed * 0.8) * 0.055,
           basePosition.z
         );
       } else {
-        rig.rotation.set(baseX, baseY, baseZ);
-        spin.rotation.x = frontFacingOffsetX;
-        rig.position.copy(basePosition);
+        spinAxis.rotation.y = 0;
+        rootRig.position.copy(basePosition);
       }
 
       renderer.render(scene, camera);
     };
 
-    host.closest('.hero-art')?.classList.add('is-ready');
-    render();
-  } catch (error) {
-    console.warn('3D keyboard could not be initialized:', error);
+    container.closest('.hero-art')?.classList.add('is-ready');
+    animate();
+  } catch (err) {
+    console.warn('3D keyboard initialization failed:', err);
   }
 }
