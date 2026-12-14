@@ -62,7 +62,7 @@ if (host) {
 
     const halo=new THREE.Mesh(new THREE.TorusGeometry(4.4,.009,8,120),new THREE.MeshBasicMaterial({color:0x9a78ef,transparent:true,opacity:.35}));
     halo.rotation.x=Math.PI/2.2; halo.position.y=-.55; rig.add(halo);
-    rig.rotation.x=-.24; rig.rotation.y=-.42; rig.rotation.z=-.04;
+    rig.rotation.x=-.24; rig.rotation.y=-.42; rig.rotation.z=Math.PI/4;
     rig.scale.setScalar(1.02);
 
     const resize=()=>{
@@ -89,10 +89,10 @@ if (host) {
       if(!reduced){
         rig.rotation.y=-.42 + current*Math.PI*1.65 + Math.sin(t*.45)*.035;
         rig.rotation.x=-.24 + Math.sin(current*Math.PI)*.17;
-        rig.rotation.z=-.04 + Math.sin(current*Math.PI*2)*.035;
+        rig.rotation.z=Math.PI/4 + Math.sin(current*Math.PI*2)*.018;
         rig.position.y=Math.sin(t*.8)*.055;
         halo.rotation.z=t*.08;
-      } else { rig.rotation.y=-.35; }
+      } else { rig.rotation.y=-.35; rig.rotation.z=Math.PI/4; }
       renderer.render(scene,camera);
     };
     host.closest('.hero-art')?.classList.add('is-ready');
