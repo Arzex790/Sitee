@@ -191,7 +191,7 @@ if (container) {
     handleScroll();
 
     const clock = new THREE.Clock();
-    const SCROLL_ROTATION = Math.PI * 2 * 2;
+    const SCROLL_ROTATION = Math.PI * 2 * 4; // دوبرابر شدن چرخش اسکرول نسبت به حالت قبلی
 
     const animate = () => {
       requestAnimationFrame(animate);
