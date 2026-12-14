@@ -39,7 +39,7 @@ if (container) {
     // سلسله‌مراتب مدل:
     // rootRig: موقعیت و جهت ثابت در نمای جلو
     // backflipSpin: چرخش یک دور کامل به عقب سر جای خود با اسکرول
-    // keyboardModel: بدنه و کلیدها که سطح کلیدهایش رو به دوربین قرار دارد
+    // keyboardModel: بدنه و کلیدها که در حالت دیفالت رو به دوربین تنظیم شده است
     const rootRig = new THREE.Group();
     const backflipSpin = new THREE.Group();
     const keyboardModel = new THREE.Group();
@@ -158,8 +158,8 @@ if (container) {
     orbitCore.renderOrder = 4;
     backflipSpin.add(orbitGlow, orbitCore);
 
-    // موقعیت و جهت ثابت روی نمای جلوی بعد از چرخش
-    keyboardModel.rotation.set(Math.PI * 0.5, 0, 0);
+    // چرخش دیفالت کمی به عقب تا کلیدها رو به دوربین قرار بگیرند
+    keyboardModel.rotation.set(Math.PI * 0.5 - THREE.MathUtils.degToRad(35), 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
@@ -208,7 +208,7 @@ if (container) {
       scrollCurrent += (scrollTarget - scrollCurrent) * 0.055;
 
       if (!prefersReducedMotion) {
-        // چرخش کامل یک دور به عقب سر جای خود (حول محور X) با اسکرول
+        // چرخش کامل یک دور به عقب سر جای خود با اسکرول
         backflipSpin.rotation.x = -scrollCurrent * FULL_TURN;
         backflipSpin.rotation.y = 0;
         rootRig.position.set(
