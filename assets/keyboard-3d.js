@@ -5,7 +5,7 @@ if (host) {
   try {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(-10.5, 1.3, 5.65);
+    camera.position.set(-10.5, -1.3, 5.65);
     camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -102,7 +102,7 @@ if (host) {
       const mobile=w<560;
       // Front-facing camera: align with the keyboard's visible keycap surface.
       // Keep the keyboard rig and its scroll rotation unchanged.
-      camera.position.set(mobile?-13.0:-10.5, mobile?1.6:1.3, mobile?7.0:5.65);
+      camera.position.set(mobile?-13.0:-10.5, mobile?-1.6:-1.3, mobile?7.0:5.65);
       camera.lookAt(0,0,0);
     };
     resize(); window.addEventListener('resize',resize,{passive:true});
@@ -122,26 +122,13 @@ if (host) {
       const t=clock.getElapsedTime();
       current += (target-current)*.055;
       if(!reduced){
-        // Keep the original keyboard pose and spin axis.
+        // One complete 360-degree turn over the scroll range, returning exactly to the opening pose.
         rig.rotation.set(baseX, baseY, baseZ);
+        // One full revolution around the keyboard's own long (vertical-in-scene) axis.
         spin.rotation.x = current * Math.PI * 2;
         rig.position.y=Math.sin(t*.8)*.055;
-      } else {
-        rig.rotation.set(baseX, baseY, baseZ);
-        spin.rotation.x = 0;
-      }
-
-      // Follow the keycap-facing side throughout the roll so the camera
-      // never ends up looking at the keyboard's underside.
-      const frontNormal = new THREE.Vector3(0, 1, 0)
-        .applyQuaternion(spin.quaternion)
-        .applyQuaternion(rig.quaternion)
-        .normalize();
-      const cameraDistance = host.clientWidth < 560
-        ? Math.hypot(13.0, 1.6, 7.0)
-        : Math.hypot(10.5, 1.3, 5.65);
-      camera.position.copy(frontNormal.multiplyScalar(cameraDistance));
-      camera.lookAt(0, 0, 0);
+        
+      } else { rig.rotation.set(baseX, baseY, baseZ); spin.rotation.x = 0; }
       renderer.render(scene,camera);
     };
     host.closest('.hero-art')?.classList.add('is-ready');
