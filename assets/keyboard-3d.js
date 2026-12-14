@@ -149,8 +149,8 @@ if (container) {
     orbitCore.renderOrder = 4;
     backflipSpin.add(orbitGlow, orbitCore);
 
-    // زاویه تنظیم‌شده روی 18 درجه
-    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(18), 0, 0);
+    // زاویه حالت اولیه روی 22 درجه
+    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(22), 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
@@ -191,7 +191,7 @@ if (container) {
     handleScroll();
 
     const clock = new THREE.Clock();
-    const SCROLL_ROTATION = Math.PI * 2 * 4; // دوبرابر شدن چرخش اسکرول نسبت به حالت قبلی
+    const SCROLL_ROTATION = Math.PI * 2 * 4;
 
     const animate = () => {
       requestAnimationFrame(animate);
@@ -199,7 +199,8 @@ if (container) {
       scrollCurrent += (scrollTarget - scrollCurrent) * 0.055;
 
       if (!prefersReducedMotion) {
-        backflipSpin.rotation.x = -scrollCurrent * SCROLL_ROTATION;
+        // جهت چرخش جابه‌جا شده: اسکرول پایین به جلو و اسکرول بالا به عقب
+        backflipSpin.rotation.x = scrollCurrent * SCROLL_ROTATION;
         backflipSpin.rotation.y = 0;
         rootRig.position.set(
           basePosition.x,
