@@ -1,0 +1,103 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const host = document.getElementById('keyboard3d');
+if (host) {
+  try {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 5.2, 9.7);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    host.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xb9b1dc, 1.8));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(-4, 7, 5); scene.add(keyLight);
+    const purple = new THREE.PointLight(0x9b70ff, 34, 12);
+    purple.position.set(3, 2, -2); scene.add(purple);
+    const lime = new THREE.PointLight(0xb7f36b, 12, 9);
+    lime.position.set(-4, 1, 2); scene.add(lime);
+
+    const rig = new THREE.Group(); scene.add(rig);
+    const board = new THREE.Group(); rig.add(board);
+    const caseMat = new THREE.MeshStandardMaterial({color:0x242333,metalness:.78,roughness:.27});
+    const darkMat = new THREE.MeshStandardMaterial({color:0x11131d,metalness:.35,roughness:.38});
+    const edgeMat = new THREE.MeshStandardMaterial({color:0x8e73d8,metalness:.72,roughness:.24,emissive:0x27134b,emissiveIntensity:.55});
+    const keyMats = [
+      new THREE.MeshStandardMaterial({color:0x353247,metalness:.3,roughness:.3}),
+      new THREE.MeshStandardMaterial({color:0x51436f,metalness:.35,roughness:.28}),
+      new THREE.MeshStandardMaterial({color:0x293342,metalness:.32,roughness:.3})
+    ];
+    const base = new THREE.Mesh(new THREE.BoxGeometry(7.5,.42,2.85),caseMat);
+    base.position.y=-.12; board.add(base);
+    const inset = new THREE.Mesh(new THREE.BoxGeometry(7.28,.12,2.64),darkMat);
+    inset.position.y=.12; board.add(inset);
+    const underglow = new THREE.Mesh(new THREE.BoxGeometry(7.36,.055,2.7),edgeMat);
+    underglow.position.y=-.29; board.add(underglow);
+
+    const keyGeo = new THREE.BoxGeometry(.405,.22,.405);
+    const topGeo = new THREE.BoxGeometry(.365,.018,.365);
+    const rows=5, cols=15;
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        const x=(c-(cols-1)/2)*.465 + (r===3?.08:0);
+        const z=(r-(rows-1)/2)*.49;
+        const mat=keyMats[(r*3+c)%keyMats.length];
+        const cap=new THREE.Mesh(keyGeo,mat);
+        cap.position.set(x,.31,z); board.add(cap);
+        const top=new THREE.Mesh(topGeo,new THREE.MeshStandardMaterial({color:(r+c)%7===0?0xb7f36b:0xc9b9f4,emissive:(r+c)%7===0?0x4a6b1b:0x2a174c,emissiveIntensity:.48,metalness:.25,roughness:.28}));
+        top.position.set(x,.43,z); board.add(top);
+      }
+    }
+    // Longer spacebar and a few sculpted accent keys
+    const space=new THREE.Mesh(new THREE.BoxGeometry(2.05,.22,.405),keyMats[1]);
+    space.position.set(0,.31,1.02); board.add(space);
+    const spaceTop=new THREE.Mesh(new THREE.BoxGeometry(1.98,.018,.365),new THREE.MeshStandardMaterial({color:0x9b82d4,emissive:0x39245e,emissiveIntensity:.5,roughness:.25}));
+    spaceTop.position.set(0,.43,1.02); board.add(spaceTop);
+
+    const halo=new THREE.Mesh(new THREE.TorusGeometry(4.4,.009,8,120),new THREE.MeshBasicMaterial({color:0x9a78ef,transparent:true,opacity:.35}));
+    halo.rotation.x=Math.PI/2.2; halo.position.y=-.55; rig.add(halo);
+    rig.rotation.x=-.24; rig.rotation.y=-.42; rig.rotation.z=-.04;
+    rig.scale.setScalar(1.02);
+
+    const resize=()=>{
+      const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
+      renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+      const mobile=w<560; camera.position.set(0,mobile?6.6:5.2,mobile?12.4:9.7); camera.lookAt(0,0,0);
+    };
+    resize(); window.addEventListener('resize',resize,{passive:true});
+    const hero=host.closest('.hero');
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let target=0, current=0;
+    const updateScroll=()=>{
+      if(!hero)return;
+      const rect=hero.getBoundingClientRect();
+      const travel=Math.max(1,hero.offsetHeight-window.innerHeight*.35);
+      target=THREE.MathUtils.clamp((window.innerHeight*.55-rect.top)/travel,0,1);
+    };
+    window.addEventListener('scroll',updateScroll,{passive:true}); updateScroll();
+    const clock=new THREE.Clock();
+    const render=()=>{
+      requestAnimationFrame(render);
+      const t=clock.getElapsedTime();
+      current += (target-current)*.055;
+      if(!reduced){
+        rig.rotation.y=-.42 + current*Math.PI*1.65 + Math.sin(t*.45)*.035;
+        rig.rotation.x=-.24 + Math.sin(current*Math.PI)*.17;
+        rig.rotation.z=-.04 + Math.sin(current*Math.PI*2)*.035;
+        rig.position.y=Math.sin(t*.8)*.055;
+        halo.rotation.z=t*.08;
+      } else { rig.rotation.y=-.35; }
+      renderer.render(scene,camera);
+    };
+    host.closest('.hero-art')?.classList.add('is-ready');
+    render();
+  } catch (error) {
+    console.warn('3D keyboard could not be initialized:', error);
+  }
+}
