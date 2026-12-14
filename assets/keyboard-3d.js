@@ -63,9 +63,12 @@ if (host) {
     const halo=new THREE.Mesh(new THREE.TorusGeometry(4.4,.009,8,120),new THREE.MeshBasicMaterial({color:0x9a78ef,transparent:true,opacity:.35}));
     halo.rotation.x=Math.PI/2.2; halo.position.y=-.55; rig.add(halo);
     // Initial hero pose: show the keycaps toward the viewer, with only a subtle three-quarter turn.
-    const baseX = .62;
-    const baseY = -.24;
-    const baseZ = .10;
+    // Opening pose: 35° forward tilt (far/top edge away, near/bottom edge toward viewer)
+    // plus a 35° rightward three-quarter turn. Scroll spins around the vertical axis
+    // and returns to this exact pose after one full revolution.
+    const baseX = THREE.MathUtils.degToRad(35);
+    const baseY = THREE.MathUtils.degToRad(-35);
+    const baseZ = 0;
     rig.rotation.set(baseX, baseY, baseZ);
     rig.scale.setScalar(1.02);
 

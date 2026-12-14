@@ -36,24 +36,7 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#7555c40d,transparent 32
 .category-card:hover,.product-card:hover{box-shadow:0 18px 42px #0005,0 0 25px #a78bfa12}
 .product-art .emoji{transition:transform .3s ease,filter .3s ease}.product-card:hover .product-art .emoji{transform:scale(1.09);filter:drop-shadow(0 18px 22px #a78bfa35)}
 .primary-btn:focus-visible,.icon-btn:focus-visible,.cart-btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #b7f36b;outline-offset:3px}
-.cursor-glow {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  background: rgba(167,139,250,.16);
-  filter: blur(12px);
-  box-shadow:
-    0 0 15px 7px rgba(155,112,255,.16),
-    0 0 25px 12px rgba(155,112,255,.08);
-  transform: translate(-50%,-50%);
-  opacity: 0;
-  transition: opacity .2s ease;
-}
+.cursor-glow{position:fixed;left:0;top:0;width:22px;height:22px;border-radius:50%;pointer-events:none;z-index:9999;background:rgba(167,139,250,.32);filter:blur(15px);box-shadow:0 0 24px 14px rgba(155,112,255,.25),0 0 48px 22px rgba(155,112,255,.12);transform:translate(-50%,-50%);opacity:0;transition:opacity .2s ease}
 @keyframes ambientPulse{from{transform:scale(.88);opacity:.55}to{transform:scale(1.15);opacity:1}}
 @keyframes floatN{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
 @media (pointer:fine){body.has-cursor-glow{cursor:auto}body.has-cursor-glow .cursor-glow{opacity:1}}
