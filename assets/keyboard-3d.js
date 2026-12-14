@@ -132,10 +132,11 @@ if (host) {
     orbitCore.renderOrder = 4;
     spin.add(orbitGlow, orbitCore);
 
-    // روبه‌رو کردن سطح کلیدها با دوربین در حالت شروع و پایان (یک دور کامل 360 درجه)
-    const baseX = THREE.MathUtils.degToRad(35) + Math.PI;
+    // زاویه پایه و محور چرخش بدون تغییر؛ فقط جهت شروع/پایان روی نمای روبه‌روی کلیدها قفل شده است
+    const baseX = THREE.MathUtils.degToRad(35);
     const baseY = THREE.MathUtils.degToRad(-35);
     const baseZ = THREE.MathUtils.degToRad(75);
+    const frontFacingOffsetX = THREE.MathUtils.degToRad(90);
     const basePosition = new THREE.Vector3(0, 0, 0);
 
     rig.rotation.set(baseX, baseY, baseZ);
@@ -177,7 +178,8 @@ if (host) {
 
       if (!reduced) {
         rig.rotation.set(baseX, baseY, baseZ);
-        spin.rotation.x = current * Math.PI * 2;
+        // چرخش به چپ با حفظ محور چرخش؛ شروع و پایان دقیقاً روی نمای جلو
+        spin.rotation.x = frontFacingOffsetX - current * Math.PI * 2;
         rig.position.set(
           basePosition.x,
           basePosition.y + Math.sin(t * 0.8) * 0.055,
@@ -185,7 +187,7 @@ if (host) {
         );
       } else {
         rig.rotation.set(baseX, baseY, baseZ);
-        spin.rotation.x = 0;
+        spin.rotation.x = frontFacingOffsetX;
         rig.position.copy(basePosition);
       }
 
