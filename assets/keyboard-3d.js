@@ -21,7 +21,6 @@ if (container) {
     renderer.toneMappingExposure = 1.25;
     container.appendChild(renderer.domElement);
 
-    // نورپردازی صحنه
     scene.add(new THREE.AmbientLight(0xb9b1dc, 1.8));
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
@@ -36,10 +35,6 @@ if (container) {
     limeLight.position.set(-4, 1, 2);
     scene.add(limeLight);
 
-    // سلسله‌مراتب مدل:
-    // rootRig: موقعیت و جهت ثابت در نمای جلو
-    // backflipSpin: چرخش یک دور کامل به عقب سر جای خود با اسکرول
-    // keyboardModel: بدنه و کلیدها که در حالت دیفالت رو به دوربین تنظیم شده است
     const rootRig = new THREE.Group();
     const backflipSpin = new THREE.Group();
     const keyboardModel = new THREE.Group();
@@ -48,7 +43,6 @@ if (container) {
     rootRig.add(backflipSpin);
     backflipSpin.add(keyboardModel);
 
-    // مواد و متریال‌ها
     const caseMaterial = new THREE.MeshStandardMaterial({
       color: 0x242333,
       metalness: 0.78,
@@ -72,7 +66,6 @@ if (container) {
       new THREE.MeshStandardMaterial({ color: 0x293342, metalness: 0.32, roughness: 0.3 })
     ];
 
-    // بدنه اصلی، صفحه‌کلید و نور زیرین
     const chassis = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.42, 2.85), caseMaterial);
     chassis.position.y = -0.12;
     keyboardModel.add(chassis);
@@ -85,7 +78,6 @@ if (container) {
     underglow.position.y = -0.29;
     keyboardModel.add(underglow);
 
-    // ساخت کلیدها
     const capGeo = new THREE.BoxGeometry(0.405, 0.22, 0.405);
     const legendGeo = new THREE.BoxGeometry(0.365, 0.018, 0.365);
     const rows = 5;
@@ -116,7 +108,6 @@ if (container) {
       }
     }
 
-    // کلید Spacebar
     const spacebar = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.22, 0.405), keycapMaterials[1]);
     spacebar.position.set(0, 0.31, 1.02);
     keyboardModel.add(spacebar);
@@ -133,7 +124,6 @@ if (container) {
     spacebarTop.position.set(0, 0.43, 1.02);
     keyboardModel.add(spacebarTop);
 
-    // حلقه مداری مارپیچ اطراف کیبورد
     const orbitPoints = [];
     const orbitTurns = 3;
     const orbitSteps = 720;
@@ -158,8 +148,8 @@ if (container) {
     orbitCore.renderOrder = 4;
     backflipSpin.add(orbitGlow, orbitCore);
 
-    // چرخش دیفالت کمی به عقب تا کلیدها رو به دوربین قرار بگیرند
-    keyboardModel.rotation.set(Math.PI * 0.5 - THREE.MathUtils.degToRad(35), 0, 0);
+    // روبه‌رو کردن سطح کلیدها با دوربین در حالت اولیه
+    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(20), 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
@@ -208,7 +198,6 @@ if (container) {
       scrollCurrent += (scrollTarget - scrollCurrent) * 0.055;
 
       if (!prefersReducedMotion) {
-        // چرخش کامل یک دور به عقب سر جای خود با اسکرول
         backflipSpin.rotation.x = -scrollCurrent * FULL_TURN;
         backflipSpin.rotation.y = 0;
         rootRig.position.set(
