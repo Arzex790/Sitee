@@ -21,6 +21,7 @@ if (container) {
     renderer.toneMappingExposure = 1.25;
     container.appendChild(renderer.domElement);
 
+    // نورپردازی صحنه
     scene.add(new THREE.AmbientLight(0xb9b1dc, 1.8));
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
@@ -148,8 +149,8 @@ if (container) {
     orbitCore.renderOrder = 4;
     backflipSpin.add(orbitGlow, orbitCore);
 
-    // روبه‌رو کردن سطح کلیدها با دوربین در حالت اولیه
-    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(20), 0, 0);
+    // حالت اولیه با کمی چرخش بیشتر به سمت پایین
+    keyboardModel.rotation.set(-Math.PI * 0.5 + THREE.MathUtils.degToRad(32), 0, 0);
 
     const basePosition = new THREE.Vector3(0, 0, 0);
     rootRig.position.copy(basePosition);
@@ -190,7 +191,7 @@ if (container) {
     handleScroll();
 
     const clock = new THREE.Clock();
-    const FULL_TURN = Math.PI * 2;
+    const SCROLL_ROTATION = Math.PI * 2 * 2; // دو برابر چرخش با اسکرول
 
     const animate = () => {
       requestAnimationFrame(animate);
@@ -198,7 +199,7 @@ if (container) {
       scrollCurrent += (scrollTarget - scrollCurrent) * 0.055;
 
       if (!prefersReducedMotion) {
-        backflipSpin.rotation.x = -scrollCurrent * FULL_TURN;
+        backflipSpin.rotation.x = -scrollCurrent * SCROLL_ROTATION;
         backflipSpin.rotation.y = 0;
         rootRig.position.set(
           basePosition.x,
